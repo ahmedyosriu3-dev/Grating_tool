@@ -38,7 +38,7 @@ st.markdown("---")
 
 # Header Logo
 try:
-    image = Image.open("logo.png")
+    image = Image.open("Logo.png")
     st.image(image, use_container_width=True)
 except:
     st.info("💡 [ Logo Not Found ]")
