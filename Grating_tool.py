@@ -1,3 +1,7 @@
+#Ahmed Hassan 26022026
+#This code suggest the suitable HEAVY DUTY GRATING size based on the tyre print load, dimensions and the Equivalent span.  
+#The defined data for 24W102 , material ASTM A1011CS Grade 250, Design Code: NAAMM MBG 534-19, smooth surface
+# The data minimum span is 305 and minimum size of grating 25x6. The data maximum span is 2438 and maximum grating size 76x10  
 import streamlit as st
 import numpy as np
 from PIL import Image
@@ -29,7 +33,7 @@ def interpolate_capacity(target_span, data):
     return np.interp(target_span, xp, fp_c), np.interp(target_span, xp, fp_dc)
 
 # --- UI ---
-st.title("🏗️ Grating Selector Tool")
+st.title("Grating Selector Tool")
 st.markdown("---")
 
 # Header Logo
@@ -46,14 +50,14 @@ col1, col2 = st.columns(2)
 with col1:
     load_type = st.selectbox("Input Load Type", ["kN", "Tons"])
     if load_type == "kN":
-        w_load_kn = st.number_input("Wheel Load [kN]", min_value=0.0, value=10.0, step=1.0)
+        w_load_kn = st.number_input("Wheel Load [kN]", min_value=0.0, value=32.509, step=1.0)
     else:
-        w_load_tons = st.number_input("Wheel Load [Tons]", min_value=0.0, value=1.0, step=0.1)
+        w_load_tons = st.number_input("Wheel Load [Tons]", min_value=0.0, value=3.315, step=0.1)
         w_load_kn = w_load_tons * CONV
 
 with col2:
-    t_width = st.number_input("Tyre Width [mm]", min_value=1.0, value=200.0)
-    span = st.number_input("Equivalent Span [mm]", min_value=305.0, max_value=2438.0, value=1000.0)
+    t_width = st.number_input("Tyre Width [mm]", min_value=1.0, value=215.0)
+    span = st.number_input("Equivalent Span [mm]", min_value=305.0, max_value=2438.0, value=350.0)
 
 # Calculation
 if st.button("Calculate Best Fit", type="primary"):
@@ -99,7 +103,9 @@ st.caption("""
 * Wheel load: Defined as the tyre print load per individual tyre.
 * Tyre width: Measured perpendicular to the bearing bars.
 * Span Limits: 305 mm to 2438 mm.
+* Grating Size: Between 25 x 6 mm and 76 x 10 mm.
 * Material: 24W102 | ASTM A1011 CS Grade 250.
-* Design Standards: NAAMM MBG 534-19.
+* Design Standards: NAAMM MBG 534-19 (Smooth surface).
+*Design Criteria: Allowable fibre stress: 137.9 MPa.
 * AHMED HASSAN 26/02/2026
 """)
